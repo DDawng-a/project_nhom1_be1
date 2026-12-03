@@ -1,0 +1,800 @@
+@font-face {
+    font-family: 'Dancing Script';
+    src: url('fonts/DancingScript-VariableFont_wght.ttf') format('truetype');
+    font-weight: 400 700;
+    font-display: swap;
+}
+
+:root {
+    --ink: #000000;
+    /* nền chính, gần với hero-bg */
+    --panel: #1e1b18;
+    /* nền thẻ */
+    --line: #2f2a25;
+    /* viền */
+    --ketchup: #df350a;
+    /* màu nhấn chính */
+    --ketchup-dark: #b32a14;
+    --mustard: #f2b134;
+    /* giá, sao, điểm nhấn phụ */
+    --bun: #ffa200bb;
+    /* chữ chính */
+    --muted: #cccccc;
+    /* chữ phụ */
+    --radius: 14px;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: url('img/hero-bg.jpg');
+    color: var(--bun);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    line-height: 1.6;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+img {
+    max-width: 100%;
+}
+
+:focus-visible {
+    outline: 3px solid var(--mustard);
+    outline-offset: 3px;
+}
+
+.script {
+    font-family: 'Dancing Script', cursive;
+    font-weight: 700;
+}
+
+.text-muted-2 {
+    color: var(--muted);
+}
+
+.price {
+    color: var(--mustard);
+    font-weight: 700;
+    font-size: 1.15rem;
+}
+
+/* ---------- Buttons ---------- */
+.btn-ketchup {
+    background: var(--ketchup);
+    color: #fff;
+    border: 0;
+    padding: .7rem 1.6rem;
+    border-radius: 999px;
+    border: 2px solid #c51e1ee3;
+    font-weight: 600;
+    transition: background .2s, transform .2s;
+}
+
+.btn-ketchup:hover {
+    background: var(--ketchup-dark);
+    color: #fff;
+    transform: translateY(-1px);
+}
+
+.btn-outline-bun {
+    border: 2px solid var(--bun);
+    color: var(--bun);
+    border-radius: 999px;
+    padding: .65rem 1.6rem;
+    font-weight: 600;
+    background: transparent;
+}
+
+.btn-outline-bun:hover {
+    background: var(--bun);
+    color: var(--ink);
+}
+
+/* ---------- Navbar ---------- */
+.site-nav {
+    background: transparent;
+    padding: 1rem 0;
+    transition: background .3s, padding .3s, box-shadow .3s;
+}
+
+.site-nav.scrolled {
+    background: rgba(20, 18, 16, .96);
+    padding: .5rem 0;
+    box-shadow: 0 2px 20px rgba(0, 0, 0, .5);
+}
+
+.site-nav .navbar-brand {
+    font-size: 2rem;
+    color: var(--bun);
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+}
+
+.site-nav .navbar-brand img {
+    width: 30px;
+    height: 30px;
+    filter: invert(1);
+}
+
+.site-nav .nav-link {
+    color: var(--bun);
+    font-weight: 500;
+    padding: .5rem 1rem;
+}
+
+.site-nav .nav-link:hover,
+.site-nav .nav-link.active {
+    color: var(--mustard);
+}
+
+.site-nav .dropdown-menu {
+    background: var(--panel);
+    border: 1px solid var(--line);
+}
+
+.site-nav .dropdown-item {
+    color: var(--bun);
+}
+
+.site-nav .dropdown-item:hover {
+    background: var(--ketchup);
+    color: #fff;
+}
+
+.site-nav .navbar-toggler {
+    border-color: var(--muted);
+}
+
+.site-nav .navbar-toggler-icon {
+    filter: invert(1);
+}
+
+@media (max-width: 991.98px) {
+    .site-nav {
+        background: rgba(20, 18, 16, .97);
+    }
+}
+
+/* ---------- Hero ---------- */
+.hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    background:
+        linear-gradient(90deg, rgb(0, 0, 0) 0%, rgba(79, 75, 71, 0.925) 60%, rgba(79, 75, 71, 0.737) 100%);
+    padding: 7rem 0 4rem;
+}
+
+.hero h1 {
+    font-size: clamp(3.2rem, 9vw, 7rem);
+    line-height: 1;
+    margin-bottom: 1.25rem;
+}
+
+.hero p {
+    font-size: 1.15rem;
+    color: var(--muted);
+    max-width: 34rem;
+    margin-bottom: 2rem;
+}
+
+.hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: .6rem;
+    border: 1px dashed var(--mustard);
+    color: var(--mustard);
+    padding: .4rem 1rem;
+    border-radius: 999px;
+    margin-bottom: 1.5rem;
+    font-size: .95rem;
+}
+
+.hero-stats {
+    display: flex;
+    gap: 2.5rem;
+    margin-top: 3rem;
+    flex-wrap: wrap;
+}
+
+.hero-stats strong {
+    display: block;
+    font-size: 1.6rem;
+    color: var(--mustard);
+}
+
+.hero-stats span {
+    color: var(--muted);
+    font-size: .9rem;
+}
+
+/* ---------- Sections ---------- */
+.section {
+    padding: 5rem 0;
+}
+
+.section-alt {
+    background:linear-gradient(90deg, rgb(0, 0, 0) 0%, rgba(79, 75, 71, 0.925) 60%, rgba(79, 75, 71, 0.737) 100%);;
+}
+
+.section-title {
+    font-size: clamp(2.2rem, 5vw, 3.2rem);
+    margin-bottom: .5rem;
+    color: #ff9603;
+}
+
+.section-sub {
+    color: var(--muted);
+    max-width: 36rem;
+}
+
+/* ---------- Category tiles ---------- */
+.cat-tile {
+    position: relative;
+    display: block;
+    height: 100%;
+    min-height: 220px;
+    border-radius: var(--radius);
+    overflow: hidden;
+    background: #e7e6e6;
+}
+
+.cat-tile img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    padding: 1.5rem 1.5rem 3.5rem;
+    transition: transform .35s;
+}
+
+.cat-tile:hover img {
+    transform: scale(1.08) rotate(-2deg);
+}
+
+.cat-tile .cat-name {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: .9rem 1.2rem;
+    background: #000000;
+    font-size: 1.7rem;
+}
+
+/* ---------- Category Slider ---------- */
+.cat-slider {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    gap: 1.5rem;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+.cat-slider::-webkit-scrollbar {
+    display: none; /* Ẩn thanh cuộn trên Chrome/Edge/Safari */
+}
+
+.cat-slide {
+    flex: 0 0 calc((100% - 4.5rem) / 4); /* Hiển thị đúng 4 ô trên desktop (3 khoảng gap * 1.5rem = 4.5rem) */
+    min-width: 0;
+    scroll-snap-align: start;
+}
+
+@media (max-width: 991.98px) {
+    .cat-slide {
+        flex: 0 0 calc((100% - 1.5rem) / 2); /* Hiển thị 2 ô trên tablet/mobile */
+    }
+}
+
+.cat-arrow {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    border: 1px solid var(--line);
+    background: var(--panel);
+    color: var(--bun);
+    display: inline-grid;
+    place-items: center;
+    cursor: pointer;
+    transition: background .2s, border-color .2s, color .2s, opacity .2s;
+}
+
+.cat-arrow:hover:not(:disabled) {
+    background: var(--ketchup);
+    border-color: var(--ketchup);
+    color: #fff;
+}
+
+.cat-arrow:disabled {
+    opacity: .35;
+    cursor: not-allowed;
+}
+
+/* ---------- Product cards ---------- */
+.product-card {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    overflow: hidden;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, .35);
+    transition: border-color .25s, transform .25s, box-shadow .25s;
+}
+
+.product-card:hover {
+    border-color: var(--ketchup);
+    transform: translateY(-5px);
+    box-shadow: 0 12px 28px rgba(223, 53, 10, .25);
+}
+
+.product-thumb {
+    position: relative;
+    width: 100%;
+    border-bottom-left-radius: 60px;
+    aspect-ratio: 4 / 3;
+    flex-shrink: 0;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #2a2622; /* chỉ lộ ra khi ảnh lỗi */
+}
+
+.product-thumb a {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.product-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;      /* ảnh phủ kín khung */
+    object-position: center;
+    display: block;
+    transition: transform .4s ease;
+}
+
+.product-card:hover .product-thumb img {
+    transform: scale(1.06);
+}
+
+/* Ảnh lỗi: hiện icon mờ ở giữa thay vì kéo giãn */
+.product-thumb img.img-fallback {
+    width: 40%;
+    height: 40%;
+    object-fit: contain;
+    opacity: .25;
+    filter: invert(1);
+}
+
+/* Món tạm hết */
+.product-card:has(.tag-out) .product-thumb img:not(.img-fallback) {
+    filter: grayscale(1) opacity(.55);
+}
+
+.product-body {
+    padding: 1.1rem 1.2rem 1.3rem;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.product-body h3 {
+    font-size: 1.1rem;
+    margin: 0 0 .35rem;
+    font-weight: 600;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.product-body p {
+    color: var(--muted);
+    font-size: .9rem;
+    margin-bottom: 1rem;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.product-foot {
+    margin-top: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .5rem;
+}
+
+.btn-add {
+    background: var(--ketchup);
+    color: #fff;
+    border: 0;
+    border-radius: 999px;
+    padding: .45rem 1rem;
+    font-size: .9rem;
+    font-weight: 600;
+}
+
+.btn-add:hover {
+    background: var(--ketchup-dark);
+}
+
+.btn-add[disabled] {
+    background: var(--line);
+    color: var(--muted);
+}
+
+.tag-out {
+    position: absolute;
+    z-index: 2;
+    top: .8rem;
+    left: .8rem;
+    background: #000;
+    color: var(--muted);
+    border-radius: 999px;
+    padding: .15rem .7rem;
+    font-size: .8rem;
+}
+
+/* ---------- Features ---------- */
+.feature {
+    text-align: left;
+}
+
+.feature .icon {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: var(--ketchup);
+    color: #fff;
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+}
+
+.feature h3 {
+    font-size: 1.15rem;
+    font-weight: 600;
+}
+
+.feature p {
+    color: #000;
+    margin: 0;
+}
+
+/* ---------- Order banner ---------- */
+.order-banner {
+    background-color: #ffffff;
+    border-radius: 20px;
+    padding: 3rem 2rem;
+    text-align: center;
+}
+
+.order-banner h2 {
+    font-size: clamp(2.2rem, 5vw, 3.4rem);
+}
+
+.order-banner .btn {
+    background: var(--ink);
+    color: var(--bun);
+    border-radius: 999px;
+    padding: .75rem 2rem;
+    font-weight: 600;
+}
+
+.order-banner .btn:hover {
+    background: #000;
+}
+
+/* ---------- Category page ---------- */
+.page-head {
+    padding: 8rem 0 3rem;
+    background:
+        linear-gradient(rgba(20, 18, 16, .8), var(--ink)),
+        url('images/hero-bg.jpg') center / cover no-repeat;
+}
+
+.page-head h1 {
+    font-size: clamp(2.6rem, 6vw, 4.5rem);
+}
+
+.filter-pills {
+    display: flex;
+    gap: .6rem;
+    flex-wrap: wrap;
+}
+
+.filter-pills a {
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: .4rem 1.1rem;
+    color: #000;
+}
+
+.filter-pills a:hover {
+    border-color: var(--bun);
+    color: var(--bun);
+}
+
+.filter-pills a.active {
+    background: var(--ketchup);
+    border-color: var(--ketchup);
+    color: #fff;
+}
+
+.form-select.dark {
+    background-color: var(--panel);
+    color: var(--bun);
+    border-color: var(--line);
+}
+
+.empty-state {
+    border: 1px dashed var(--line);
+    border-radius: var(--radius);
+    padding: 3rem 1rem;
+    text-align: center;
+    color: var(--muted);
+}
+
+/* ---------- Footer ---------- */
+.site-footer {
+    background: #0e0c0b;
+    border-top: 1px solid var(--line);
+    padding: 4rem 0 1.5rem;
+    color: var(--muted);
+}
+
+.site-footer h4 {
+    color: var(--bun);
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+}
+
+.site-footer .brand {
+    font-size: 2.2rem;
+    color: var(--bun);
+}
+
+.site-footer ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.site-footer li {
+    margin-bottom: .5rem;
+}
+
+.site-footer a:hover {
+    color: var(--mustard);
+}
+
+.site-footer .social a {
+    display: inline-grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 1px solid var(--line);
+    margin-right: .5rem;
+    color: var(--bun);
+}
+
+.site-footer .social a:hover {
+    background: var(--ketchup);
+    border-color: var(--ketchup);
+    color: #fff;
+}
+
+.footer-bottom {
+    border-top: 1px solid var(--line);
+    margin-top: 2.5rem;
+    padding-top: 1.2rem;
+    font-size: .9rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+/* ---------- Category Toolbar, Sort, Search & Pagination ---------- */
+.menu-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .65rem;
+}
+
+.sort-control {
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: .25rem .45rem .25rem .85rem;
+    transition: border-color .2s, box-shadow .2s;
+}
+
+.sort-control:hover,
+.sort-control:focus-within {
+    border-color: var(--mustard);
+    box-shadow: 0 0 0 3px rgba(242, 177, 52, .14);
+}
+
+.sort-label {
+    margin: 0;
+    font-size: .82rem;
+    font-weight: 600;
+    color: var(--muted);
+    white-space: nowrap;
+}
+
+.form-select.dark.sort-select {
+    background-color: transparent;
+    color: var(--mustard);
+    border: 0;
+    font-weight: 600;
+    padding: .25rem 1.8rem .25rem .35rem;
+    box-shadow: none;
+    cursor: pointer;
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23f2b134' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3e%3c/svg%3e");
+}
+
+.form-select.dark.sort-select option {
+    background-color: var(--panel);
+    color: #fff;
+}
+
+.search-control {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: .22rem .28rem .22rem .85rem;
+    transition: border-color .2s, box-shadow .2s;
+}
+
+.search-control:hover,
+.search-control:focus-within {
+    border-color: var(--mustard);
+    box-shadow: 0 0 0 3px rgba(242, 177, 52, .14);
+}
+
+.form-control.dark.search-input {
+    background: transparent;
+    border: 0;
+    color: #fff;
+    width: 185px;
+    padding: .25rem .4rem;
+    box-shadow: none;
+}
+
+.form-control.dark.search-input::placeholder {
+    color: var(--muted);
+    opacity: .8;
+}
+
+.search-clear {
+    color: var(--muted);
+    font-size: 1.15rem;
+    line-height: 1;
+    padding: 0 .35rem;
+}
+
+.search-clear:hover {
+    color: #fff;
+}
+
+.btn-search-go {
+    background: var(--ketchup);
+    color: #fff;
+    border: 0;
+    border-radius: 999px;
+    padding: .32rem .9rem;
+    font-size: .84rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background .2s;
+}
+
+.btn-search-go:hover {
+    background: var(--ketchup-dark);
+}
+
+.pagination-wrap {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: .45rem;
+}
+
+.page-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 40px;
+    height: 40px;
+    padding: 0 .85rem;
+    border-radius: 999px;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    color: var(--muted);
+    font-weight: 600;
+    font-size: .92rem;
+    transition: background .2s, color .2s, border-color .2s, transform .2s;
+}
+
+.page-pill:hover:not(.disabled) {
+    border-color: var(--mustard);
+    color: var(--mustard);
+    transform: translateY(-1px);
+}
+
+.page-pill.active {
+    background: var(--ketchup);
+    border-color: var(--ketchup);
+    color: #fff;
+}
+
+.page-pill.disabled {
+    opacity: .4;
+    pointer-events: none;
+}
+
+/* ---------- Product detail image ---------- */
+.detail-img {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    border-radius: var(--radius);
+    background: #2a2622; /* chỉ lộ ra khi ảnh lỗi */
+    border: 1px solid var(--line);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, .4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.detail-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+}
+
+/* Ảnh lỗi: hiện icon mờ ở giữa */
+.detail-img img.img-fallback {
+    width: 35%;
+    height: 35%;
+    object-fit: contain;
+    opacity: .25;
+    filter: invert(1);
+}
