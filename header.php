@@ -12,7 +12,7 @@ $currentPage = $currentPage ?? '';
 $cartCount = $cartCount ?? (isset($_SESSION['cart']) && is_array($_SESSION['cart']) ? array_sum($_SESSION['cart']) : 0);
 $loggedIn = $loggedIn ?? !empty($_SESSION['user_id']);
 $userName = htmlspecialchars($userName ?? ($_SESSION['user_name'] ?? 'Tài khoản'));
-$userRole = (int) ($userRole ?? ($_SESSION['role_id'] ?? $_SESSION['role'] ?? 0));
+$userRole = (int) ($_SESSION['role_id'] ?? $_SESSION['role'] ?? 0);
 
 $categoryModel = new Category();
 $navCategories = $categoryModel->getAllCategory();
@@ -43,10 +43,13 @@ $navCategories = $categoryModel->getAllCategory();
             <div class="collapse navbar-collapse" id="navMenu">
                 <ul class="navbar-nav mx-auto">
                     <li class="nav-item">
-                        <a class="nav-link <?= $currentPage === 'home' ? 'active' : '' ?>" href="index.php">Trang chủ</a>
+                        <a class="nav-link <?= $currentPage === 'home' ? 'active' : '' ?>" href="index.php">Trang
+                            chủ</a>
                     </li>
                     <li class="nav-item dropdown">
-                        <a class="nav-link dropdown-toggle <?= $currentPage === 'category' ? 'active' : '' ?>" href="category.php" id="navCatDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                        <a class="nav-link dropdown-toggle <?= $currentPage === 'category' ? 'active' : '' ?>"
+                            href="category.php" id="navCatDropdown" role="button" data-bs-toggle="dropdown"
+                            aria-expanded="false">
                             Danh mục
                         </a>
                         <ul class="dropdown-menu" aria-labelledby="navCatDropdown">
@@ -83,10 +86,16 @@ $navCategories = $categoryModel->getAllCategory();
                             </button>
                             <ul class="dropdown-menu dropdown-menu-end">
                                 <?php if ($userRole === 1): ?>
-                                    <li><a class="dropdown-item" href="admin/index.php"><i
-                                                class="bi bi-speedometer2 me-2"></i>Quản trị</a></li>
                                     <li>
-                                        <hr class="dropdown-divider">
+                                        <a class="dropdown-item" href="admin/index.php">
+                                            <i class="bi bi-speedometer2 me-2"></i>Trang quản trị
+                                        </a>
+                                    </li>
+                                <?php elseif ($userRole === 3): ?>
+                                    <li>
+                                        <a class="dropdown-item" href="shipper.php">
+                                            <i class="bi bi-truck me-2"></i>Trang giao hàng (Shipper)
+                                        </a>
                                     </li>
                                 <?php endif; ?>
                                 <li><a class="dropdown-item" href="orders.php"><i class="bi bi-clock-history me-2"></i>Đơn
@@ -107,4 +116,3 @@ $navCategories = $categoryModel->getAllCategory();
             </div>
         </div>
     </nav>
-    

@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Máy chủ: 127.0.0.1:3306
--- Thời gian đã tạo: Th12 03, 2026 lúc 02:24 PM
+-- Thời gian đã tạo: Th12 08, 2026 lúc 12:31 PM
 -- Phiên bản máy phục vụ: 9.1.0
 -- Phiên bản PHP: 8.3.14
 
@@ -62,7 +62,7 @@ CREATE TABLE IF NOT EXISTS `orderdetails` (
   PRIMARY KEY (`order_detail_id`),
   KEY `order_id` (`order_id`),
   KEY `product_id` (`product_id`)
-) ENGINE=MyISAM AUTO_INCREMENT=4 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=MyISAM AUTO_INCREMENT=5 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
 -- Đang đổ dữ liệu cho bảng `orderdetails`
@@ -71,7 +71,8 @@ CREATE TABLE IF NOT EXISTS `orderdetails` (
 INSERT INTO `orderdetails` (`order_detail_id`, `order_id`, `product_id`, `quantity`, `unit_price`, `product_name`) VALUES
 (1, 1, 1, 2, 45000.00, NULL),
 (2, 1, 4, 1, 15000.00, NULL),
-(3, 3, 13, 1, 68000.00, 'Cánh Gà Chiên Nước Mắm Tỏi (4 Cánh)');
+(3, 3, 13, 1, 68000.00, 'Cánh Gà Chiên Nước Mắm Tỏi (4 Cánh)'),
+(4, 4, 24, 1, 35000.00, 'Trà Đào Cam Sả Lạnh');
 
 -- --------------------------------------------------------
 
@@ -85,22 +86,45 @@ CREATE TABLE IF NOT EXISTS `orders` (
   `user_id` int NOT NULL,
   `order_date` datetime DEFAULT CURRENT_TIMESTAMP,
   `total_amount` decimal(10,2) NOT NULL,
+  `shipping_fee` decimal(10,2) NOT NULL DEFAULT '0.00',
   `status` varchar(50) COLLATE utf8mb4_unicode_ci DEFAULT 'Pending',
+  `shipper_id` int DEFAULT NULL,
   `shipping_address` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `latitude` decimal(10,7) DEFAULT NULL,
+  `longitude` decimal(10,7) DEFAULT NULL,
   `phone_number` varchar(20) COLLATE utf8mb4_unicode_ci NOT NULL,
   `note` text COLLATE utf8mb4_unicode_ci,
   PRIMARY KEY (`order_id`),
   KEY `user_id` (`user_id`)
-) ENGINE=MyISAM AUTO_INCREMENT=4 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=MyISAM AUTO_INCREMENT=5 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
 -- Đang đổ dữ liệu cho bảng `orders`
 --
 
-INSERT INTO `orders` (`order_id`, `user_id`, `order_date`, `total_amount`, `status`, `shipping_address`, `phone_number`, `note`) VALUES
-(1, 2, '2026-11-04 09:35:36', 105000.00, 'Delivered', '521 Đường Nguyễn Tri Phương, Dĩ An, Bình Dương', '0987654321', 'Ít đá, nhiều xốt'),
-(2, 1, '2026-11-06 00:28:20', 30000.00, 'Pending', '123 Nguyễn Trãi, Q.1, TP.HCM', '0901234567', ''),
-(3, 2, '2026-12-03 15:56:33', 68000.00, 'Pending', '521 Đường Nguyễn Tri Phương, Dĩ An, Bình Dương', '0987654321', '');
+INSERT INTO `orders` (`order_id`, `user_id`, `order_date`, `total_amount`, `shipping_fee`, `status`, `shipper_id`, `shipping_address`, `latitude`, `longitude`, `phone_number`, `note`) VALUES
+(1, 2, '2026-11-04 09:35:36', 105000.00, 0.00, 'Delivered', NULL, '521 Đường Nguyễn Tri Phương, Dĩ An, Bình Dương', NULL, NULL, '0987654321', 'Ít đá, nhiều xốt'),
+(2, 1, '2026-11-06 00:28:20', 30000.00, 0.00, 'Delivered', NULL, '123 Nguyễn Trãi, Q.1, TP.HCM', NULL, NULL, '0901234567', ''),
+(3, 2, '2026-12-03 15:56:33', 68000.00, 0.00, 'Processing', NULL, '521 Đường Nguyễn Tri Phương, Dĩ An, Bình Dương', NULL, NULL, '0987654321', ''),
+(4, 3, '2026-12-08 17:21:55', 37000.00, 0.00, 'Delivered', NULL, 'Green Square, Tây A, Phường Đông Hòa, Thành phố Hồ Chí Minh, 75308, Việt Nam', 10.8950612, 106.7721429, '0901234567', 'Ghi chú');
+
+-- --------------------------------------------------------
+
+--
+-- Cấu trúc bảng cho bảng `order_reviews`
+--
+
+DROP TABLE IF EXISTS `order_reviews`;
+CREATE TABLE IF NOT EXISTS `order_reviews` (
+  `review_id` int NOT NULL AUTO_INCREMENT,
+  `order_id` int NOT NULL,
+  `user_id` int NOT NULL,
+  `rating` tinyint NOT NULL,
+  `comment` text COLLATE utf8mb4_unicode_ci,
+  `created_at` timestamp NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (`review_id`),
+  UNIQUE KEY `uniq_order_user` (`order_id`,`user_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- --------------------------------------------------------
 
@@ -165,7 +189,7 @@ CREATE TABLE IF NOT EXISTS `roles` (
   `role_name` varchar(50) COLLATE utf8mb4_unicode_ci NOT NULL,
   PRIMARY KEY (`role_id`),
   UNIQUE KEY `role_name` (`role_name`)
-) ENGINE=MyISAM AUTO_INCREMENT=3 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=MyISAM AUTO_INCREMENT=4 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
 -- Đang đổ dữ liệu cho bảng `roles`
@@ -173,7 +197,8 @@ CREATE TABLE IF NOT EXISTS `roles` (
 
 INSERT INTO `roles` (`role_id`, `role_name`) VALUES
 (1, 'Admin'),
-(2, 'Customer');
+(2, 'Customer'),
+(3, 'Shipper');
 
 -- --------------------------------------------------------
 
@@ -204,7 +229,7 @@ CREATE TABLE IF NOT EXISTS `users` (
 INSERT INTO `users` (`user_id`, `full_name`, `email`, `password`, `phone`, `address`, `role_id`, `created_at`, `is_active`) VALUES
 (1, 'Quản Trị Viên', 'admin@fastfood.com', '$2y$10$9B4Pz8DjR0HJEd.43482..7pQ9abAIKB5xcuwztZYfshKKxDucy8C', '0901234567', '123 Nguyễn Trãi, Q.1, TP.HCM', 1, '2026-11-04 09:35:36', 1),
 (2, 'Nguyễn Hải Đăng', 'dang@gmail.com', '$2y$10$KAt3OG390cRIPKdvRxDDKuG64vJROBaq8Zlwgc1/rpLay3HoCoCeu', '0987654321', '521 Đường Nguyễn Tri Phương, Dĩ An, Bình Dương', 1, '2026-11-04 09:35:36', 1),
-(3, 'Hải Đăng Nguyễn', 'hd7644908@gmail.com', '$2y$10$gSSgyqwjN4MK2DBAMJ0lyOS1g4mAFHZsJsOmqs3cCV6u8abG0N5iG', NULL, NULL, 2, '2026-11-05 19:11:02', 1);
+(3, 'Hải Đăng Nguyễn', 'hd7644908@gmail.com', '$2y$10$gSSgyqwjN4MK2DBAMJ0lyOS1g4mAFHZsJsOmqs3cCV6u8abG0N5iG', NULL, NULL, 3, '2026-11-05 19:11:02', 1);
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;

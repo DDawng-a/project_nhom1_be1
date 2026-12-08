@@ -2,9 +2,20 @@
 // Khởi động session
 if (session_status() === PHP_SESSION_NONE) session_start();
 
-// Nếu đã đăng nhập rồi thì redirect luôn
-if (isset($_SESSION['user_id'])) {
-    header('Location: index.php');
+// Nếu đã đăng nhập rồi thì chuyển hướng theo role trong session
+if (!empty($_SESSION['user_id'])) {
+    $sessionRole = (int) ($_SESSION['role_id'] ?? $_SESSION['role'] ?? 0);
+    if ($sessionRole === 1) {
+        header('Location: admin/index.php');
+        exit;
+    }
+    if ($sessionRole === 3) {
+        header('Location: shipper.php');
+        exit;
+    }
+    $redirect = $_GET['redirect'] ?? 'index.php';
+    $redirect = preg_replace('/[^a-zA-Z0-9_.\-\/]/', '', $redirect);
+    header('Location: ' . ($redirect !== '' ? $redirect : 'index.php'));
     exit;
 }
 
@@ -58,21 +69,25 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             }
 
             if ($valid) {
-                // Regenerate session ID để tránh session fixation
                 session_regenerate_id(true);
                 $_SESSION['user_id']   = $user['user_id'];
                 $_SESSION['user_name'] = $user['full_name'];
                 $_SESSION['role_id']   = $user['role_id'];
+                $_SESSION['role']      = $user['role_id'];
 
-                // Redirect theo role
-                if ((int)$user['role_id'] === 1) {
+                $loginRole = (int) $user['role_id'];
+                if ($loginRole === 1) {
                     header('Location: admin/index.php');
-                } else {
-                    $redirect = $_GET['redirect'] ?? 'index.php';
-                    // Chỉ cho phép redirect nội bộ
-                    $redirect = preg_replace('/[^a-zA-Z0-9_.\-\/]/', '', $redirect);
-                    header('Location: ' . $redirect);
+                    exit;
                 }
+                if ($loginRole === 3) {
+                    header('Location: shipper.php');
+                    exit;
+                }
+
+                $redirect = $_GET['redirect'] ?? 'index.php';
+                $redirect = preg_replace('/[^a-zA-Z0-9_.\-\/]/', '', $redirect);
+                header('Location: ' . ($redirect !== '' ? $redirect : 'index.php'));
                 exit;
             } else {
                 $error = 'Email hoặc mật khẩu không đúng.';
